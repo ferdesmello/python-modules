@@ -21,7 +21,7 @@ def spell_transformer(spells: list[str]) -> list[str]:
 def mage_stats(mages: list[dict[str, Any]]) -> dict[str, Any]:
     max_power: int = max(mages, key=lambda x: x["power"])["power"]
     min_power: int = min(mages, key=lambda x: x["power"])["power"]
-    avg_power: float = sum(mage["power"] for mage in mages) / len(mages)
+    avg_power: float = sum(map(lambda x: x['power'], mages)) / len(mages)
     return {
         "max_power": max_power,
         "min_power": min_power,
@@ -29,23 +29,23 @@ def mage_stats(mages: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-artifacts = [
-    {"name": "Earth Shield", "power": 62, "type": "weapon"},
-    {"name": "Fire Staff", "power": 107, "type": "armor"},
-    {"name": "Storm Crown", "power": 102, "type": "accessory"},
-    {"name": "Crystal Orb", "power": 103, "type": "focus"},
-]
-mages = [
-    {"name": "Phoenix", "power": 81, "element": "ice"},
-    {"name": "Luna", "power": 91, "element": "earth"},
-    {"name": "Morgan", "power": 99, "element": "light"},
-    {"name": "Alex", "power": 86, "element": "water"},
-    {"name": "Riley", "power": 85, "element": "ice"},
-]
-spells = ["blizzard", "darkness", "earthquake", "lightning"]
-
-
 def main() -> None:
+
+    artifacts = [
+        {"name": "Earth Shield", "power": 62, "type": "weapon"},
+        {"name": "Fire Staff", "power": 107, "type": "armor"},
+        {"name": "Storm Crown", "power": 102, "type": "accessory"},
+        {"name": "Crystal Orb", "power": 103, "type": "focus"},
+    ]
+    mages = [
+        {"name": "Phoenix", "power": 81, "element": "ice"},
+        {"name": "Luna", "power": 91, "element": "earth"},
+        {"name": "Morgan", "power": 99, "element": "light"},
+        {"name": "Alex", "power": 86, "element": "water"},
+        {"name": "Riley", "power": 85, "element": "ice"},
+    ]
+    spells = ["blizzard", "darkness", "earthquake", "lightning"]
+
     print("Testing artifact sorter...")
     sorted_artifacts = artifact_sorter(artifacts)
     print("Artfact name\t\tPower")

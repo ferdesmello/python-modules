@@ -74,17 +74,17 @@ def spell_dispatcher() -> Callable[[Any], str]:
     return (base_spell_system)
 
 
-test_targets = ['Dragon', 'Goblin', 'Wizard', 'Knight']
-test_elements = ['Fire', 'Ice', 'Lightning', 'Earth', 'Wind', 'Water']
-
-spell_powers = [30, 22, 41, 15, 38, 27]
-operations = ['add', 'multiply', 'max', 'min']
-fibonacci_tests = [17, 16, 19]
-
-test_types = [10, "fire", ["fire", "ice", "lightning"], 3.14]
-
-
 def main() -> None:
+
+    test_targets = ['Dragon', 'Goblin', 'Wizard', 'Knight']
+    test_elements = ['Fire', 'Ice', 'Lightning', 'Earth', 'Wind', 'Water']
+
+    spell_powers = [30, 22, 41, 15, 38, 27]
+    operations = ['add', 'multiply', 'max', 'min']
+    fibonacci_tests = [17, 16, 19]
+
+    test_types = [10, "fire", ["fire", "ice", "lightning"], 3.14]
+
     print("Testing spell reducer...")
     for operation in operations:
         result: Any = spell_reducer(spell_powers, operation)
@@ -93,16 +93,17 @@ def main() -> None:
 
     print("Testing partial enchanter...")
     for element in test_elements:
-        try:
-            enchanter = partial_enchanter(base_enchantment)[element.lower()]
-            for target in test_targets:
+        for target in test_targets:
+            try:
+                enchanter = (partial_enchanter(base_enchantment)
+                             [element.lower()])
                 result = enchanter(target)
                 print(f"Element: {element}, "
                       f"Target: {target}, "
                       f"Result: {result}")
-        except KeyError:
-            print(f"{element} is not supported: "
-                  f"{base_enchantment(50, element, target)}")
+            except KeyError:
+                print(f"{element} is not supported: "
+                      f"{base_enchantment(50, element, target)}")
     print()
 
     print("Testing memoized fibonacci...")

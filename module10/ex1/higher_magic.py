@@ -19,10 +19,6 @@ def heal(target: str, power: int) -> str:
     return (f"Heal restores {target} for {power} HP")
 
 
-def condition_strong(target: str, power: int) -> bool:
-    return (target != "Dragon" and power >= 15)
-
-
 def spell_combiner(
         spell1: Callable[[str, int], str],
         spell2: Callable[[str, int], str]
@@ -61,11 +57,11 @@ def spell_sequence(
     return sequence
 
 
-test_values = [13, 11, 19]
-test_targets = ['Dragon', 'Goblin', 'Wizard', 'Knight']
-
-
 def main() -> None:
+
+    test_values = [13, 11, 19]
+    test_targets = ['Dragon', 'Goblin', 'Wizard', 'Knight']
+
     print("Testing spell combiner...")
     combined = spell_combiner(fireball, heal)
     for target in test_targets:
@@ -83,9 +79,13 @@ def main() -> None:
     print()
 
     print("Testing conditional caster...")
+
+    def condition_strong(target: str, power: int) -> bool:
+        return (target != "Dragon" and power >= 15)
+
+    caster = conditional_caster(condition_strong, fireball)
     for target in test_targets:
         for power in test_values:
-            caster = conditional_caster(condition_strong, fireball)
             print(caster(target, power))
     print()
 

@@ -42,13 +42,13 @@ def memory_vault() -> dict[str, Callable[..., Any]]:
     return {'store': store, 'recall': recall}
 
 
-initial_powers = [43, 57, 70]
-power_additions = [8, 6, 6, 19, 8]
-enchantment_types = ['Windy', 'Flaming', 'Dark']
-items_to_enchant = ['Sword', 'Staff', 'Shield', 'Amulet']
-
-
 def main() -> None:
+
+    initial_powers = [43, 57, 70]
+    power_additions = [8, 6, 6, 19, 8]
+    enchantment_types = ['Windy', 'Flaming', 'Dark']
+    items_to_enchant = ['Sword', 'Staff', 'Shield', 'Amulet']
+
     print("Testing mage counter...")
     counter_a = mage_counter()
     print(f"Should print 1. counter_a(): {counter_a()}")
@@ -81,7 +81,7 @@ def main() -> None:
     print("Testing memory vault...")
     vault = memory_vault()
     print("Store 'secret' = 42")
-    vault['store']("secret", "42")
+    vault['store']("secret", 42)
     print(f"Recall 'secret': {vault['recall']('secret')}")
     print(f"Recalled 'unknown': {vault['recall']('unknown')}")
 

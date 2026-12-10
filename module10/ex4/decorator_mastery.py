@@ -66,13 +66,13 @@ class MageGuild:
         return (f"Successfully cast {spell_name} with {power} power")
 
 
-test_powers = [5, 6, 24, 14]
-spell_names = ['flash', 'heal', 'tsunami', 'blizzard']
-mage_names = ['Riley', 'Nova', 'Jordan', 'Kai', 'Morgan', 'Sage']
-invalid_names = ['Jo', 'A', 'Alex123', 'Test@Name']
-
-
 def main() -> None:
+
+    test_powers = [5, 6, 24, 14]
+    spell_names = ['flash', 'heal', 'tsunami', 'blizzard']
+    mage_names = ['Riley', 'Nova', 'Jordan', 'Kai', 'Morgan', 'Sage']
+    invalid_names = ['Jo', 'A', 'Alex123', 'Test@Name']
+
     print("Testing spell timer...")
 
     @spell_timer
