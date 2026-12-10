@@ -27,10 +27,6 @@ def spell_combiner(
         spell1: Callable[[str, int], str],
         spell2: Callable[[str, int], str]
         ) -> Callable[[str, int], tuple[str, str]]:
-    """spell_combiner(spell1, spell2) - Combine two spells:
-    • Return a new function that calls both spells with the same arguments
-    • The combined spell should return a tuple of both results
-    • Example: combined = spell_combiner(fireball, heal)"""
     def combiner(target: str, power: int) -> tuple[str, str]:
         return (spell1(target, power), spell2(target, power))
     return combiner
@@ -40,10 +36,6 @@ def power_amplifier(
         base_spell: Callable[[str, int], str],
         multiplier: int
         ) -> Callable[[str, int], str]:
-    """power_amplifier(base_spell, multiplier) - Amplify spell power:
-    • Returns a function with the same signature as the original spell
-    • Returns a new spell where the power is multiplied before casting.
-    • Example: mega_fireball = power_amplifier(fireball, 3)"""
     def amplifier(target: str, power: int) -> str:
         return base_spell(target, power * multiplier)
     return amplifier
@@ -53,10 +45,6 @@ def conditional_caster(
         condition: Callable[[str, int], bool],
         spell: Callable[[str, int], str]
         ) -> Callable[[str, int], str]:
-    """conditional_caster(condition, spell) - Cast spell conditionally:
-    • Returns a new spell that only casts if a condition is True.
-    • If condition fails, return "Spell fizzled"
-    • Both condition and spell receive the same arguments"""
     def caster(target: str, power: int) -> str:
         if condition(target, power):
             return spell(target, power)
@@ -68,10 +56,6 @@ def conditional_caster(
 def spell_sequence(
         spells: list[Callable[[str, int], str]]
         ) -> Callable[[str, int], list[str]]:
-    """spell_sequence(spells) - Create spell sequence:
-    • Return a function that casts all spells in order
-    • Each spell receives the same arguments
-    • Returns a list of all spell results"""
     def sequence(target: str, power: int) -> list[str]:
         return [spell(target, power) for spell in spells]
     return sequence

@@ -5,12 +5,6 @@ from typing import Any
 
 
 def mage_counter() -> Callable[[], int]:
-    """mage_counter() - Create a counting closure:
-    • Return a function that counts how many times it’s been called
-    • Each call should return the current count (starting from 1)
-    • The counter should persist between calls
-    • Creating two separate counters must yield independent state.
-    • Use closure to maintain state without global variables"""
     count: int = 0
 
     def counter(step: int = 1) -> int:
@@ -21,11 +15,6 @@ def mage_counter() -> Callable[[], int]:
 
 
 def spell_accumulator(initial_power: int) -> Callable[[int], int]:
-    """spell_accumulator(initial_power) - Create power accumulator:
-    • Return a function that accumulates power over time
-    • Each call adds the given amount to the total power
-    • Return the new total power after each addition
-    • Start with initial_power as the base"""
     total_power: int = initial_power
 
     def accumulator(power: int) -> int:
@@ -36,24 +25,12 @@ def spell_accumulator(initial_power: int) -> Callable[[int], int]:
 
 
 def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
-    """enchantment_factory(enchantment_type) - Create enchantment functions:
-    • Return a function that applies the specified enchantment
-    • The returned function takes an item name and returns enchanted
-        description
-    • Format: "enchantment_type item_name" (e.g., "Flaming Sword")
-    • Each factory creates functions with different enchantment types"""
     def enchant(item_name: str) -> str:
         return f"{enchantment_type} {item_name}"
     return enchant
 
 
 def memory_vault() -> dict[str, Callable[..., Any]]:
-    """memory_vault() - Create a memory management system:
-    • Return a dict with ’store’ and ’recall’ functions
-    • ’store’ function: takes (key, value) and stores the memory
-    • ’recall’ function: takes (key) and returns stored value or
-        "Memory not found"
-    • Use closure to maintain private memory storage"""
     memory: dict[str, Any] = {}
 
     def store(key: str, value: Any) -> None:
