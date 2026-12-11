@@ -4,7 +4,7 @@ from typing import Any
 
 
 def artifact_sorter(artifacts: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return sorted(artifacts, key=lambda x: x["power"], reverse=True)
+    return sorted(artifacts, key=lambda x: int(x["power"]), reverse=True)
 
 
 def power_filter(
@@ -19,9 +19,9 @@ def spell_transformer(spells: list[str]) -> list[str]:
 
 
 def mage_stats(mages: list[dict[str, Any]]) -> dict[str, Any]:
-    max_power: int = max(mages, key=lambda x: x["power"])["power"]
-    min_power: int = min(mages, key=lambda x: x["power"])["power"]
-    avg_power: float = sum(map(lambda x: x['power'], mages)) / len(mages)
+    max_power: int = max(mages, key=lambda x: int(x["power"]))["power"]
+    min_power: int = min(mages, key=lambda x: int(x["power"]))["power"]
+    avg_power: float = sum(map(lambda x: int(x['power']), mages)) / len(mages)
     return {
         "max_power": max_power,
         "min_power": min_power,

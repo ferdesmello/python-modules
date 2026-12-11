@@ -50,7 +50,7 @@ def memoized_fibonacci(n: int) -> int:
             return (n)
         else:
             return (fibonacci(n - 1) + fibonacci(n - 2))
-
+    memoized_fibonacci.cache_info = fibonacci.cache_info
     return fibonacci(n)
 
 
@@ -102,14 +102,14 @@ def main() -> None:
                       f"Target: {target}, "
                       f"Result: {result}")
             except KeyError:
-                print(f"{element} is not supported: "
-                      f"{base_enchantment(50, element, target)}")
+                print(f"{element} is not supported")
     print()
 
     print("Testing memoized fibonacci...")
     for n in fibonacci_tests:
         result = memoized_fibonacci(n)
         print(f"Fibonacci({n}) = {result}")
+        print(memoized_fibonacci.cache_info())
     print()
 
     print("Testing spell dispatcher...")
