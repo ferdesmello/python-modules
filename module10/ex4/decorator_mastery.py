@@ -8,39 +8,39 @@ import time
 
 def spell_timer(func: Callable[..., Any]) -> Callable[..., Any]:
     @functools.wraps(func)
-    def wrapper(*args: Any, **kwargs: Any) -> Any:
+    def time_wrapper(*args: Any, **kwargs: Any) -> Any:
         print(f"Casting {func.__name__}...")
 
-        start_time = time.time()
+        start_time = time.perf_counter()
         result = func(*args, **kwargs)
-        end_time = time.time()
-        duration = end_time - start_time
+        end_time = time.perf_counter()
 
+        duration = end_time - start_time
         print(f"Spell completed in {duration:.3f} seconds")
         return result
-    return wrapper
+    return time_wrapper
 
 
-def power_validator(min_power: int) -> Callable[[Any], Any]:
-    def decorator(func: Callable[[Any], Any]) -> Callable[[Any], Any]:
+def power_validator(min_power: int) -> Callable[..., Any]:
+    def power_decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         @functools.wraps(func)
-        def wrapper(*args: Any, **kwargs: Any) -> Any:
+        def power_wrapper(*args: Any, **kwargs: Any) -> Any:
             power = kwargs.get('power', None)
             if power is not None and power >= min_power:
-                return (func(*args, **kwargs))
+                return func(*args, **kwargs)
             else:
-                return ("Insufficient power for this spell")
-        return wrapper
-    return decorator
+                return "Insufficient power for this spell"
+        return power_wrapper
+    return power_decorator
 
 
-def retry_spell(max_attempts: int) -> Callable[[Any], Any]:
-    def decorator(func: Callable[[Any], Any]) -> Callable[[Any], Any]:
+def retry_spell(max_attempts: int) -> Callable[..., Any]:
+    def retry_decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         @functools.wraps(func)
-        def wrapper(*args: Any, **kwargs: Any) -> Any:
+        def retry_wrapper(*args: Any, **kwargs: Any) -> Any:
             for attempt in range(1, max_attempts + 1):
                 try:
-                    return (func(*args, **kwargs))
+                    return func(*args, **kwargs)
                 except Exception:
                     if attempt < max_attempts:
                         print(f"Spell failed, retrying... "
@@ -48,8 +48,8 @@ def retry_spell(max_attempts: int) -> Callable[[Any], Any]:
                     else:
                         return (f"Spell casting failed after "
                                 f"{max_attempts} attempts")
-        return wrapper
-    return decorator
+        return retry_wrapper
+    return retry_decorator
 
 
 class MageGuild:
@@ -63,7 +63,7 @@ class MageGuild:
 
     @power_validator(min_power=10)
     def cast_spell(self, spell_name: str, power: int) -> str:
-        return (f"Successfully cast {spell_name} with {power} power")
+        return f"Successfully cast {spell_name} with {power} power"
 
 
 def main() -> None:
@@ -76,11 +76,6 @@ def main() -> None:
     print("Testing spell timer...")
 
     @spell_timer
-    def say_hello() -> None:
-        print("Hello!")
-    say_hello()
-
-    @spell_timer
     def fireball(target: str, power: int) -> None:
         time.sleep(0.1)
         print(f"Fireball hits {target} for {power} damage.")
@@ -91,7 +86,7 @@ def main() -> None:
 
     @power_validator(min_power=10)
     def cast_spell(spell_name: str, power: int) -> str:
-        return (f"Successfully cast {spell_name} with {power} power")
+        return f"Successfully cast {spell_name} with {power} power"
 
     for spell_name in spell_names:
         for power in test_powers:
@@ -105,12 +100,11 @@ def main() -> None:
     def cast_retry_spell(spell_name: str, power: int) -> str:
         if power < 10:
             raise ValueError("Insufficient power")
-        return (f"Successfully cast {spell_name} with {power} power")
+        return f"Successfully cast {spell_name} with {power} power"
 
     for spell_name in spell_names:
         for power in test_powers:
-            result = cast_retry_spell(spell_name, power=power)
-            print(f"Spell: {spell_name}, Power: {power}, Result: {result}")
+            print(cast_retry_spell(spell_name, power=power))
     print()
 
     print("Testing MageGuild...")
@@ -118,11 +112,12 @@ def main() -> None:
     for name in mage_names + invalid_names:
         is_valid = guild.validate_mage_name(name)
         print(f"Mage name: {name}, Valid: {is_valid}")
+    print()
 
     for spell_name in spell_names:
         for power in test_powers:
             result = guild.cast_spell(spell_name, power=power)
-            print(f"Mage spell: {spell_name}, "
+            print(f"Spell: {spell_name}, "
                   f"Power: {power}, Result: {result}")
 
 

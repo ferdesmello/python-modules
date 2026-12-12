@@ -4,15 +4,15 @@ from collections.abc import Callable
 
 
 def fireball(target: str, power: int) -> str:
-    return (f"Fireball hits {target} for {power} damage.")
+    return (f"Fireball hits {target} for {power} damage")
 
 
 def lightning_bolt(target: str, power: int) -> str:
-    return (f"Lightning bolt hits {target} for {power} damage.")
+    return (f"Lightning bolt hits {target} for {power} damage")
 
 
 def mind_control(target: str, power: int) -> str:
-    return (f"Mind control affects {target} for {power} intensity.")
+    return (f"Mind control affects {target} for {power} intensity")
 
 
 def heal(target: str, power: int) -> str:
@@ -45,7 +45,7 @@ def conditional_caster(
         if condition(target, power):
             return spell(target, power)
         else:
-            return ("Spell fizzled")
+            return "Spell fizzled"
     return caster
 
 
@@ -62,11 +62,19 @@ def main() -> None:
     test_values = [13, 11, 19]
     test_targets = ['Dragon', 'Goblin', 'Wizard', 'Knight']
 
+    spells: list[Callable[[str, int], str]] = [
+        fireball,
+        lightning_bolt,
+        mind_control,
+        heal
+        ]
+
     print("Testing spell combiner...")
     combined = spell_combiner(fireball, heal)
     for target in test_targets:
         for power in test_values:
-            print(f"{combined(target, power)[0]} "
+            print("Combined spell: "
+                  f"{combined(target, power)[0]} and "
                   f"{combined(target, power)[1]}")
     print()
 
@@ -81,7 +89,7 @@ def main() -> None:
     print("Testing conditional caster...")
 
     def condition_strong(target: str, power: int) -> bool:
-        return (target != "Dragon" and power >= 15)
+        return (target != "Dragon" and power <= 15)
 
     caster = conditional_caster(condition_strong, fireball)
     for target in test_targets:
@@ -90,7 +98,7 @@ def main() -> None:
     print()
 
     print("Testing spell sequence...")
-    sequence = spell_sequence([fireball, lightning_bolt, mind_control, heal])
+    sequence = spell_sequence(spells)
     for target in test_targets:
         for power in test_values:
             print(sequence(target, power))

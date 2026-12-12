@@ -48,9 +48,9 @@ def main() -> None:
 
     print("Testing artifact sorter...")
     sorted_artifacts = artifact_sorter(artifacts)
-    print("Artfact name\t\tPower")
+    print("Artfact name\tPower")
     for artifact in sorted_artifacts:
-        print(f"{artifact['name']}\t\t{artifact['power']}")
+        print(f"{artifact['name']}\t{artifact['power']}")
     print()
 
     print("Testing power filter...")

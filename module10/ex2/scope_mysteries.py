@@ -61,7 +61,6 @@ def main() -> None:
     print()
 
     print("Testing spell accumulator...")
-    accumulator = spell_accumulator(0)
     for initial_power in initial_powers:
         accumulator = spell_accumulator(initial_power)
         for addition in power_additions:
