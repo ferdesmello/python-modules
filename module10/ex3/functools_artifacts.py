@@ -11,13 +11,13 @@ def spell_reducer(spells: list[int], operation: str) -> int:
         return 0
 
     if operation == "add":
-        return functools.reduce(lambda x, y: add(x, y), spells)
+        return functools.reduce(add, spells)
     elif operation == "mul":
-        return functools.reduce(lambda x, y: mul(x, y), spells)
+        return functools.reduce(mul, spells)
     elif operation == "max":
-        return functools.reduce(lambda x, y: max(x, y), spells)
+        return functools.reduce(max, spells)
     elif operation == "min":
-        return functools.reduce(lambda x, y: min(x, y), spells)
+        return functools.reduce(min, spells)
     else:
         raise ValueError("Unknown operation")
 
